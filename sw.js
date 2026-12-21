@@ -1,12 +1,12 @@
-const CACHE_NAME = 'gta6-platino-v2';
+const CACHE_NAME = 'gta6-platino-v3';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/style.css',
-  './js/trophies-data.js',
-  './js/cards-data.js',
-  './js/app.js',
+  './css/style.css?v=3',
+  './js/trophies-data.js?v=3',
+  './js/cards-data.js?v=3',
+  './js/app.js?v=3',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',
@@ -25,20 +25,18 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+// Network-first: scarica sempre gli aggiornamenti freschi da GitHub Pages, usa la cache solo offline!
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
   e.respondWith(
-    caches.match(e.request).then((cached) => {
-      const fetchPromise = fetch(e.request)
-        .then((res) => {
-          if (res && res.status === 200) {
-            const clone = res.clone();
-            caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
-          }
-          return res;
-        })
-        .catch(() => cached);
-      return cached || fetchPromise;
-    })
+    fetch(e.request)
+      .then((res) => {
+        if (res && res.status === 200) {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then((c) => c.put(e.request, clone));
+        }
+        return res;
+      })
+      .catch(() => caches.match(e.request))
   );
 });

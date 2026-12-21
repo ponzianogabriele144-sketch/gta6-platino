@@ -8,10 +8,10 @@ window.GTA6_TROPHIES = [
     id: "t01", num: 1, en: "Just Like Paradise", it: "Come in paradiso",
     tier: "Bronzo", type: "STORIA", primaryChapter: "1", isExtra: false,
     chapterLabel: "Capitolo 1 — 1ª Missione", character: "Jason",
-    where: "Leonida Keys (Key Lento) — Gone Fishing",
-    shortDesc: "Completa la prima missione principale 'Gone Fishing'.",
+    where: "Leonida Keys (Key Lento) — Chi dorme…",
+    shortDesc: "Completa la prima missione principale 'Chi dorme…'.",
     howTo: "Trofeo automatico di trama, impossibile da mancare. Si sblocca subito al termine della prima missione principale del Capitolo 1 nelle Leonida Keys.",
-    pins: [{ x: 57.5, y: 86.0, name: "Key Lento — Gone Fishing", info: "Inizio Capitolo 1 (Leonida Keys)", cat: "story" }]
+    pins: [{ x: 57.5, y: 86.0, name: "Key Lento — Chi dorme…", info: "Inizio Capitolo 1 (Leonida Keys)", cat: "story" }]
   },
   {
     id: "t02", num: 2, en: "Baited My Tackle", it: "Esca preparata",
@@ -102,10 +102,10 @@ window.GTA6_TROPHIES = [
     id: "t10", num: 10, en: "Trust", it: "Mi fido",
     tier: "Bronzo", type: "STORIA", primaryChapter: "2", isExtra: false,
     chapterLabel: "Capitolo 2 — Missione principale", character: "Entrambi",
-    where: "Kelly County — Missione 'Breakfast Run'",
-    shortDesc: "Completa la missione principale 'Breakfast Run'.",
-    howTo: "Trofeo automatico legato alla storia principale nel Capitolo 2 ('Breakfast Run — Check on Jason'), poco prima di sbloccare il Free-Roam in coppia con 'Coffee Break'.",
-    pins: [{ x: 45.0, y: 37.8, name: "Breakfast Run (Kelly County)", info: "Missione principale Capitolo 2", cat: "story" }]
+    where: "Kelly County — Missione 'Colazione on the road'",
+    shortDesc: "Completa la missione principale 'Colazione on the road'.",
+    howTo: "Trofeo automatico legato alla storia principale nel Capitolo 2 ('Colazione on the road — Check on Jason'), poco prima di sbloccare il Free-Roam in coppia con 'Coffee Break'.",
+    pins: [{ x: 45.0, y: 37.8, name: "Colazione on the road (Kelly County)", info: "Missione principale Capitolo 2", cat: "story" }]
   },
   {
     id: "t11", num: 11, en: "Let’s Go Bowling", it: "Giochiamo a bowling",
@@ -225,7 +225,7 @@ window.GTA6_TROPHIES = [
     chapterLabel: "Avvio Cap. 2 ('Moses') » Completamento Cap. 3+", character: "Entrambi",
     where: "Officina di Moses (Port Gellhorn) o Pay 'n' Spray",
     shortDesc: "Registra 10 veicoli sull'app Scooter Bros.",
-    howTo: "Dopo 'Moses' (Cap. 2) ottieni l'app Scooter Bros. Compra abbastanza garage (vedi #18 Little Boxes) per avere almeno 10 posti liberi, poi porta auto o moto economiche rubate da Moses a Port Gellhorn (o in qualsiasi Pay 'n' Spray dal Cap. 3) e seleziona 'Respray' » 'Register'.",
+    howTo: "Dopo 'Moses' (Cap. 2) ottieni l'app Scooter Bros. Compra abbastanza garage (vedi #18 Posto riservato) per avere almeno 10 posti liberi, poi porta auto o moto economiche rubate da Moses a Port Gellhorn (o in qualsiasi Pay 'n' Spray dal Cap. 3) e seleziona 'Respray' » 'Register'.",
     progress: { target: 10, unit: "veicoli registrati", step: 1 },
     pins: [
       { x: 31.2, y: 35.8, name: "Officina di Moses (Port Gellhorn)", info: "Respray » Register per registrare i veicoli su Scooter Bros", cat: "misc" },
@@ -346,10 +346,10 @@ window.GTA6_TROPHIES = [
     id: "t29", num: 29, en: "Break the Bank", it: "Sbanca tutto",
     tier: "Bronzo", type: "STORIA", primaryChapter: "3", isExtra: false,
     chapterLabel: "Capitolo 3 — Gran Colpo finale", character: "Entrambi",
-    where: "Vice City — Missione 'The Cartel Heist'",
-    shortDesc: "Completa il grande colpo 'The Cartel Heist'.",
+    where: "Vice City — Missione 'Il colpo del cartello'",
+    shortDesc: "Completa il grande colpo 'Il colpo del cartello'.",
     howTo: "Trofeo automatico di storia al completamento del grande colpo alla Sinfrontera National Bank nella chiusura del Capitolo 3.",
-    pins: [{ x: 71.2, y: 56.2, name: "The Cartel Heist (Vice City)", info: "Grande colpo principale del Capitolo 3", cat: "story" }]
+    pins: [{ x: 71.2, y: 56.2, name: "Il colpo del cartello (Vice City)", info: "Grande colpo principale del Capitolo 3", cat: "story" }]
   },
   {
     id: "t30", num: 30, en: "Vice City, Baby!", it: "Vice City, baby!",
@@ -366,28 +366,28 @@ window.GTA6_TROPHIES = [
     id: "t31", num: 31, en: "Family Matters", it: "Questioni di famiglia",
     tier: "Bronzo", type: "STORIA", primaryChapter: "4", isExtra: false,
     chapterLabel: "Capitolo 4 — Missione principale", character: "Entrambi",
-    where: "Vice City — Missione 'Child's Play'",
-    shortDesc: "Completa la missione principale 'Child's Play'.",
-    howTo: "Trofeo automatico di storia nel Capitolo 4: si sblocca completando 'Child's Play (Rescue Rafa from Kidnappers)'.",
-    pins: [{ x: 69.5, y: 51.5, name: "Child's Play (Vice City)", info: "Missione principale Capitolo 4", cat: "story" }]
+    where: "Vice City — Missione 'Un gioco da ragazzi'",
+    shortDesc: "Completa la missione principale 'Un gioco da ragazzi'.",
+    howTo: "Trofeo automatico di storia nel Capitolo 4: si sblocca completando 'Un gioco da ragazzi (Rescue Rafa from Kidnappers)'.",
+    pins: [{ x: 69.5, y: 51.5, name: "Un gioco da ragazzi (Vice City)", info: "Missione principale Capitolo 4", cat: "story" }]
   },
   {
     id: "t32", num: 32, en: "DWNFALL", it: "DWNFALL",
     tier: "Bronzo", type: "STORIA", primaryChapter: "4", isExtra: false,
     chapterLabel: "Capitolo 4 — Missione principale", character: "Entrambi",
-    where: "Vice City — Missione 'Headliners'",
-    shortDesc: "Completa la missione principale 'Headliners'.",
-    howTo: "Trofeo automatico legato alla progressione della storia nel Capitolo 4 ('Headliners — Help With The Launch Party').",
-    pins: [{ x: 84.8, y: 51.2, name: "Headliners (Vice Beach)", info: "Missione principale Capitolo 4", cat: "story" }]
+    where: "Vice City — Missione 'Le star'",
+    shortDesc: "Completa la missione principale 'Le star'.",
+    howTo: "Trofeo automatico legato alla progressione della storia nel Capitolo 4 ('Le star — Help With The Launch Party').",
+    pins: [{ x: 84.8, y: 51.2, name: "Le star (Vice Beach)", info: "Missione principale Capitolo 4", cat: "story" }]
   },
   {
     id: "t33", num: 33, en: "Hi-Jacked", it: "Muscoli in volo",
     tier: "Bronzo", type: "STORIA", primaryChapter: "4", isExtra: false,
     chapterLabel: "Capitolo 4 — Colpo all'Aeroporto", character: "Entrambi",
-    where: "VCIA — Missione 'VCIA Takedown'",
-    shortDesc: "Completa il colpo principale 'VCIA Takedown'.",
-    howTo: "Trofeo automatico di trama al termine del grande colpo all'aeroporto internazionale di Vice City ('VCIA Takedown — Airport Heist').",
-    pins: [{ x: 56.0, y: 58.6, name: "VCIA Takedown (Aeroporto)", info: "Colpo all'aeroporto del Capitolo 4", cat: "story" }]
+    where: "VCIA — Missione 'Ultima chiamata al VCIA'",
+    shortDesc: "Completa il colpo principale 'Ultima chiamata al VCIA'.",
+    howTo: "Trofeo automatico di trama al termine del grande colpo all'aeroporto internazionale di Vice City ('Ultima chiamata al VCIA — Airport Heist').",
+    pins: [{ x: 56.0, y: 58.6, name: "Ultima chiamata al VCIA (Aeroporto)", info: "Colpo all'aeroporto del Capitolo 4", cat: "story" }]
   },
   {
     id: "t34", num: 34, en: "A Classic Blitz Play", it: "Un classico blitz",
@@ -438,10 +438,10 @@ window.GTA6_TROPHIES = [
     id: "t37", num: 37, en: "Snow Storm", it: "Coltre bianca",
     tier: "Bronzo", type: "STORIA", primaryChapter: "5", isExtra: false,
     chapterLabel: "Capitolo 5 — Missione principale", character: "Entrambi",
-    where: "Leonida — Missione 'Operation Savage Glory'",
-    shortDesc: "Completa 'Operation Savage Glory' nel Capitolo 5.",
+    where: "Leonida — Missione 'Operazione Savage Glory'",
+    shortDesc: "Completa 'Operazione Savage Glory' nel Capitolo 5.",
     howTo: "Trofeo automatico della storia durante il Capitolo 5. Completarla sblocca anche 2 garage gratuiti di storia: NE 15th Street Garage (2 posti) e Pegassi Residences Garage (3 posti).",
-    pins: [{ x: 73.0, y: 50.5, name: "Operation Savage Glory (Cap. 5)", info: "Sblocca trofeo + 2 garage extra gratuiti", cat: "story" }]
+    pins: [{ x: 73.0, y: 50.5, name: "Operazione Savage Glory (Cap. 5)", info: "Sblocca trofeo + 2 garage extra gratuiti", cat: "story" }]
   },
   {
     id: "t38", num: 38, en: "You Gotta Know When to Get Off", it: "Devi sapere quando scendere",

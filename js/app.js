@@ -47,11 +47,11 @@
   const CHAPTER_INFO = {
     all:   { title: 'Tutti i 55 Trofei in Ordine Cronologico', desc: '1 Platino • 2 Oro • 6 Argento • 46 Bronzo — Nessun trofeo nascosto quando spuntato!' },
     '1':   { title: 'Capitolo 1 — Leonida Keys & Mariana County', desc: 'Primi trofei di storia + attività ed Easter Egg accessibili già dal Cap. 1.' },
-    '2':   { title: 'Capitolo 2 — Kelly County & Lummox County', desc: 'Dopo "Coffee Break" sblocchi il gioco in coppia, Bret Vogel e Billy.' },
-    '3':   { title: 'Capitolo 3 — Vice City: L’Ascesa Criminale', desc: 'Garage, Scooter Bros, Snap Gun, Key Cloner, Randy, Andy, Tyrone e Cartel Heist.' },
-    '4':   { title: 'Capitolo 4 — Ocean Beach & I Grandi Colpi', desc: 'Aeroporto VCIA, Furgoni Blindati e gli 8 Caveau Bancari (Argento).' },
-    '5':   { title: 'Capitolo 5 — Il Gran Finale della Storia', desc: 'Operation Savage Glory e la missione finale The End of the Road (Oro).' },
-    post:  { title: 'Post-Game — Free-Roam, 100% & Platino', desc: 'Esplorazione totale, Collezionabili, Poligoni, Droni, Stunt, A Long Road e Platino!' },
+    '2':   { title: 'Capitolo 2 — Kelly County & Lummox County', desc: 'Sblocchi il gioco in coppia, le cacce di Bret Vogel e le missioni di Billy.' },
+    '3':   { title: 'Capitolo 3 — Vice City: L’Ascesa Criminale', desc: 'Garage, Scooter Bros, Snap Gun, Key Cloner, Randy, Andy, Tyrone e Il colpo del cartello.' },
+    '4':   { title: 'Capitolo 4 — Ocean Beach & I Grandi Colpi', desc: 'Ultima chiamata al VCIA, Portavalori e gli 8 Caveau Bancari (Argento).' },
+    '5':   { title: 'Capitolo 5 — Il Gran Finale della Storia', desc: 'Operazione Savage Glory e la missione conclusiva della storia (Oro).' },
+    post:  { title: 'Post-Game — Free-Roam, 100% & Platino', desc: 'Esplorazione totale, Collezionabili, Poligoni, Droni, Acrobazie, Una lunga strada e Platino!' },
     extra: { title: '⭐ Extra — Fattibili in Qualsiasi Capitolo', desc: 'Tutti i trofei liberi/cumulativi presenti anche nei rispettivi capitoli di sblocco (stato sincronizzato!).' }
   };
 
@@ -219,7 +219,6 @@
       const isDone = !!state.done[t.id];
       const curVal = state.prog[t.id] || 0;
       const mainTitle = t.it || t.en;
-      const subEn = (t.en && t.en.toLowerCase() !== mainTitle.toLowerCase()) ? ` <small>(${escapeHtml(t.en)})</small>` : '';
       const extraBadge = t.isExtra ? `<span class="t-extra-tag">⭐ Extra</span>` : '';
       const doneBadge = isDone ? `<span class="t-done-pill">✓ FATTO</span>` : '';
 
@@ -255,7 +254,7 @@
                 ${extraBadge}
                 ${doneBadge}
               </div>
-              <h3 class="tc-title">${escapeHtml(mainTitle)}${subEn}</h3>
+              <h3 class="tc-title">${escapeHtml(mainTitle)}</h3>
               <p class="tc-desc">${escapeHtml(t.shortDesc)}</p>
               <div class="tc-meta-line">
                 <span>📅 ${escapeHtml(t.chapterLabel)}</span>
@@ -337,7 +336,7 @@
     `;
     const mainTitle = t.it || t.en;
     document.getElementById('modalTitle').textContent = mainTitle;
-    document.getElementById('modalSubtitle').textContent = (t.en && t.en.toLowerCase() !== mainTitle.toLowerCase()) ? `Titolo originale: ${t.en}` : t.shortDesc;
+    document.getElementById('modalSubtitle').textContent = t.shortDesc;
     updateModalCheckButton(t);
 
     document.getElementById('modalMeta').innerHTML = `
