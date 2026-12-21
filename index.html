@@ -12,7 +12,7 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
 </head>
 <body>
   <!-- Sfondo Vice City Sunset animato -->
@@ -83,44 +83,76 @@
       <div class="trophy-list" id="trophyList"></div>
     </section>
 
-    <!-- ═════════ VIEW 2: MAPPA INTERATTIVA DI LEONIDA ═════════ -->
-    <section id="view-map" class="view">
-      <div class="map-toolbar">
-        <div class="map-filters" id="mapFilters">
-          <button class="mf-pill active" data-layer="trophies">🏆 Trofei</button>
-          <button class="mf-pill" data-layer="cards">🃏 Carte (481)</button>
-          <button class="mf-pill" data-layer="heist">🏦 Rapine & Caveau</button>
-          <button class="mf-pill" data-layer="meditation">🧘 Meditazioni</button>
-          <button class="mf-pill" data-layer="drone">🚁 Droni (14)</button>
-          <button class="mf-pill" data-layer="all">🌐 Tutto</button>
+    <!-- ═════════ VIEW 2: MAPPA INTERATTIVA UFFICIALE (GTA6MAP.IO/IT) ═════════ -->
+    <section id="view-map" class="view view-map-section">
+      <div class="ext-map-bar">
+        <div class="ext-map-title">
+          <span class="live-dot"></span>
+          <span>Mappa GTA6Map.io (IT)</span>
         </div>
-        <div class="map-cardset-row hidden" id="mapCardSetRow">
-          <label for="mapCardSetSelect">Set Carte:</label>
-          <select id="mapCardSetSelect"></select>
+        <div class="ext-map-actions">
+          <button class="emb-btn" id="mapFullscreenBtn" title="Schermo intero">⛶ Espandi</button>
+          <button class="emb-btn" id="mapModeToggleBtn" title="Passa alla mappa offline">📡 Offline</button>
+          <a class="emb-btn" href="https://gta6map.io/it" target="_blank" rel="noopener noreferrer" title="Apri nel browser">↗</a>
         </div>
       </div>
 
-      <div class="map-viewport" id="mapViewport">
-        <div class="map-stage" id="mapStage">
-          <img src="assets/leonida-map.jpg" alt="Mappa di Leonida — GTA VI" class="map-img" id="mainMapImg" draggable="false" />
-          <div class="map-pins-layer" id="mapPinsLayer"></div>
+      <!-- Iframe 100% fedele a https://gta6map.io/it (con foto, zoom, filtri e spunte) -->
+      <div class="ext-map-wrap" id="extMapWrap">
+        <div class="ext-map-loader" id="extMapLoader">
+          <div class="loader-ring"></div>
+          <span>Caricamento mappa interattiva GTA6Map.io…</span>
+        </div>
+        <iframe
+          id="gta6MapFrame"
+          data-src="https://gta6map.io/it"
+          title="Mappa interattiva GTA 6 — GTA6Map.io"
+          class="ext-map-iframe"
+          allow="fullscreen; clipboard-read; clipboard-write"
+          allowfullscreen
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+
+      <!-- Mappa Offline Integrata (fallback se senza connessione) -->
+      <div class="offline-map-wrap hidden" id="offlineMapWrap">
+        <div class="map-toolbar">
+          <div class="map-filters" id="mapFilters">
+            <button class="mf-pill active" data-layer="trophies">🏆 Trofei</button>
+            <button class="mf-pill" data-layer="cards">🃏 Carte (481)</button>
+            <button class="mf-pill" data-layer="heist">🏦 Rapine & Caveau</button>
+            <button class="mf-pill" data-layer="meditation">🧘 Meditazioni</button>
+            <button class="mf-pill" data-layer="drone">🚁 Droni (14)</button>
+            <button class="mf-pill" data-layer="all">🌐 Tutto</button>
+          </div>
+          <div class="map-cardset-row hidden" id="mapCardSetRow">
+            <label for="mapCardSetSelect">Set Carte:</label>
+            <select id="mapCardSetSelect"></select>
+          </div>
         </div>
 
-        <!-- Controlli Zoom -->
-        <div class="map-zoom-controls">
-          <button class="mz-btn" id="zoomInBtn" aria-label="Zoom avanti">+</button>
-          <button class="mz-btn" id="zoomOutBtn" aria-label="Zoom indietro">−</button>
-          <button class="mz-btn mz-reset" id="zoomResetBtn" aria-label="Reset mappa">⌖</button>
-        </div>
-        <div class="map-zoom-badge" id="zoomBadge">1.0×</div>
+        <div class="map-viewport" id="mapViewport">
+          <div class="map-stage" id="mapStage">
+            <img src="assets/leonida-map.jpg" alt="Mappa di Leonida — GTA VI" class="map-img" id="mainMapImg" draggable="false" />
+            <div class="map-pins-layer" id="mapPinsLayer"></div>
+          </div>
 
-        <!-- Popup Pin Selezionato -->
-        <div class="map-popup hidden" id="mapPopup">
-          <button class="popup-close" id="mapPopupClose">✕</button>
-          <div class="popup-tag" id="mapPopupTag"></div>
-          <h3 id="mapPopupTitle"></h3>
-          <p id="mapPopupDesc"></p>
-          <div class="popup-actions" id="mapPopupActions"></div>
+          <!-- Controlli Zoom -->
+          <div class="map-zoom-controls">
+            <button class="mz-btn" id="zoomInBtn" aria-label="Zoom avanti">+</button>
+            <button class="mz-btn" id="zoomOutBtn" aria-label="Zoom indietro">−</button>
+            <button class="mz-btn mz-reset" id="zoomResetBtn" aria-label="Reset mappa">⌖</button>
+          </div>
+          <div class="map-zoom-badge" id="zoomBadge">1.0×</div>
+
+          <!-- Popup Pin Selezionato -->
+          <div class="map-popup hidden" id="mapPopup">
+            <button class="popup-close" id="mapPopupClose">✕</button>
+            <div class="popup-tag" id="mapPopupTag"></div>
+            <h3 id="mapPopupTitle"></h3>
+            <p id="mapPopupDesc"></p>
+            <div class="popup-actions" id="mapPopupActions"></div>
+          </div>
         </div>
       </div>
     </section>
@@ -262,11 +294,14 @@
     </div>
   </div>
 
+  <!-- Pulsante Esci da Schermo Intero Mappa (sempre sopra tutto) -->
+  <button class="exit-fs-btn hidden" id="exitFsBtn">✕ Esci da Schermo Intero</button>
+
   <!-- Toast notifiche -->
   <div class="toast hidden" id="toast"></div>
 
-  <script src="js/trophies-data.js?v=5"></script>
-  <script src="js/cards-data.js?v=5"></script>
-  <script src="js/app.js?v=5"></script>
+  <script src="js/trophies-data.js?v=6"></script>
+  <script src="js/cards-data.js?v=6"></script>
+  <script src="js/app.js?v=6"></script>
 </body>
 </html>

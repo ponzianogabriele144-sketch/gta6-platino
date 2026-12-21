@@ -1,12 +1,12 @@
-const CACHE_NAME = 'gta6-platino-v5';
+const CACHE_NAME = 'gta6-platino-v6';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/style.css?v=5',
-  './js/trophies-data.js?v=5',
-  './js/cards-data.js?v=5',
-  './js/app.js?v=5',
+  './css/style.css?v=6',
+  './js/trophies-data.js?v=6',
+  './js/cards-data.js?v=6',
+  './js/app.js?v=6',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',
@@ -35,10 +35,12 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Network-first (no-store per codice): mostra sempre la versione aggiornata online, usa cache solo offline!
+// Network-first solo per file same-origin (NON interferisce mai con iframe gta6map.io!)
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
-  const isAssetImg = /\.(png|jpg|jpeg|webp)$/i.test(new URL(e.request.url).pathname);
+  const reqUrl = new URL(e.request.url);
+  if (reqUrl.origin !== self.location.origin) return;
+  const isAssetImg = /\.(png|jpg|jpeg|webp)$/i.test(reqUrl.pathname);
   const fetchReq = isAssetImg ? e.request : new Request(e.request, { cache: 'no-cache' });
   e.respondWith(
     fetch(fetchReq)

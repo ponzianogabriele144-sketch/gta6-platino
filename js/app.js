@@ -416,17 +416,15 @@
       saveState();
     };
 
-    // Open full map button
+    // Open full map button (apre la mappa ufficiale GTA6Map.io/it o quella offline se attiva)
     document.getElementById('modalOpenFullMapBtn').onclick = () => {
       const p = (t.pins && t.pins[0]) || { x: 65, y: 55 };
       closeTrophyModal();
       switchView('map');
-      if (t.id === 't46') {
-        setMapLayer('cards');
-      } else {
-        setMapLayer('trophies');
+      if (offlineMapMode) {
+        setMapLayer(t.id === 't46' ? 'cards' : 'trophies');
+        requestAnimationFrame(() => focusMainMapOn(p.x, p.y, 3.0, t.id));
       }
-      requestAnimationFrame(() => focusMainMapOn(p.x, p.y, 3.0, t.id));
     };
   }
 
@@ -864,8 +862,10 @@
       currentCardSetFilter = cardMap.dataset.set;
       document.getElementById('mapCardSetSelect').value = currentCardSetFilter;
       switchView('map');
-      setMapLayer('cards');
-      requestAnimationFrame(() => focusMainMapOn(Number(cardMap.dataset.x), Number(cardMap.dataset.y), 4.0, cardMap.dataset.cardMap));
+      if (offlineMapMode) {
+        setMapLayer('cards');
+        requestAnimationFrame(() => focusMainMapOn(Number(cardMap.dataset.x), Number(cardMap.dataset.y), 4.0, cardMap.dataset.cardMap));
+      }
       return;
     }
     const setMap = e.target.closest('[data-show-set-map]');
@@ -874,8 +874,10 @@
       currentCardSetFilter = setMap.dataset.showSetMap;
       document.getElementById('mapCardSetSelect').value = currentCardSetFilter;
       switchView('map');
-      setMapLayer('cards');
-      requestAnimationFrame(() => initMainMapGeometry(true));
+      if (offlineMapMode) {
+        setMapLayer('cards');
+        requestAnimationFrame(() => initMainMapGeometry(true));
+      }
       return;
     }
     const toggle = e.target.closest('[data-toggle-set]');
@@ -962,15 +964,69 @@
     }
   });
 
-  // ── NAVIGATION & CONTROLS ──
-  function switchView(viewName) {
-    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${viewName}`));
-    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
-    if (viewName === 'map') {
+  // ── EMBED MAPPA UFFICIALE GTA6MAP.IO/IT + TOGGLE OFFLINE + FULLSCREEN ──
+  let offlineMapMode = false;
+  let extMapLoaded = false;
+
+  function ensureExtMapLoaded() {
+    const iframe = document.getElementById('gta6MapFrame');
+    const loader = document.getElementById('extMapLoader');
+    if (!iframe) return;
+    if (!extMapLoaded) {
+      extMapLoaded = true;
+      iframe.addEventListener('load', () => {
+        if (loader) loader.classList.add('hidden');
+      }, { once: true });
+      iframe.src = iframe.dataset.src;
+      // Fallback hide loader dopo 5s nel caso load event tardi
+      setTimeout(() => { if (loader) loader.classList.add('hidden'); }, 5000);
+    }
+  }
+
+  function setOfflineMapMode(isOffline) {
+    offlineMapMode = isOffline;
+    document.getElementById('extMapWrap').classList.toggle('hidden', isOffline);
+    document.getElementById('offlineMapWrap').classList.toggle('hidden', !isOffline);
+    const btn = document.getElementById('mapModeToggleBtn');
+    btn.classList.toggle('active', isOffline);
+    btn.textContent = isOffline ? '🗺️ GTA6Map.io' : '📡 Offline';
+    document.getElementById('mapFullscreenBtn').classList.toggle('hidden', isOffline);
+    if (isOffline) {
       requestAnimationFrame(() => {
         initMainMapGeometry(!mapCtrl.initialized);
         renderMainMapPins();
       });
+    } else {
+      ensureExtMapLoaded();
+    }
+  }
+
+  document.getElementById('mapModeToggleBtn').onclick = () => setOfflineMapMode(!offlineMapMode);
+  document.getElementById('mapFullscreenBtn').onclick = () => {
+    document.getElementById('extMapWrap').classList.add('is-fullscreen');
+    document.getElementById('exitFsBtn').classList.remove('hidden');
+    document.body.style.overflow = 'hidden';
+  };
+  document.getElementById('exitFsBtn').onclick = () => {
+    document.getElementById('extMapWrap').classList.remove('is-fullscreen');
+    document.getElementById('exitFsBtn').classList.add('hidden');
+    document.body.style.overflow = '';
+  };
+
+  // ── NAVIGATION & CONTROLS ──
+  function switchView(viewName) {
+    document.body.classList.toggle('map-active', viewName === 'map');
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === `view-${viewName}`));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.view === viewName));
+    if (viewName === 'map') {
+      if (!offlineMapMode) {
+        ensureExtMapLoaded();
+      } else {
+        requestAnimationFrame(() => {
+          initMainMapGeometry(!mapCtrl.initialized);
+          renderMainMapPins();
+        });
+      }
     } else if (viewName === 'cards') {
       renderCardsView();
     } else if (viewName === '100') {
