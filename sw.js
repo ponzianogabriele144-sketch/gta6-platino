@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gta6-platino-v1';
+const CACHE_NAME = 'gta6-platino-v2';
 const ASSETS = [
   './',
   './index.html',

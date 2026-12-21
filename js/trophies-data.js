@@ -14,7 +14,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 57.5, y: 86.0, name: "Key Lento — Gone Fishing", info: "Inizio Capitolo 1 (Leonida Keys)", cat: "story" }]
   },
   {
-    id: "t02", num: 2, en: "Baited My Tackle", it: "",
+    id: "t02", num: 2, en: "Baited My Tackle", it: "Esca preparata",
     tier: "Bronzo", type: "SECONDARIA", primaryChapter: "1", isExtra: true,
     chapterLabel: "Dal Capitolo 1 (dopo 'Feng Shui')", character: "Jason",
     where: "Ovest di Key Lento (icona viola pesca)",
@@ -23,7 +23,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 53.0, y: 86.8, name: "Sfida Pesca di Cal", info: "Icona viola a ovest di Key Lento (dopo 'Feng Shui')", cat: "side" }]
   },
   {
-    id: "t03", num: 3, en: "Stick Fiddler", it: "",
+    id: "t03", num: 3, en: "Stick Fiddler", it: "Smanettone",
     tier: "Bronzo", type: "ATTIVITÀ", primaryChapter: "1", isExtra: true,
     chapterLabel: "Dal Capitolo 1 (o Qualsiasi Cap.)", character: "Entrambi",
     where: "Console TV JoySystem a casa / Cabinati Arcade",
@@ -42,7 +42,7 @@ window.GTA6_TROPHIES = [
     ]
   },
   {
-    id: "t04", num: 4, en: "In The Beginning…", it: "",
+    id: "t04", num: 4, en: "In The Beginning…", it: "In principio…",
     tier: "Bronzo", type: "FREE-ROAM", primaryChapter: "1", isExtra: true,
     chapterLabel: "Dal Capitolo 1 (Qualsiasi Cap.)", character: "Entrambi",
     where: "Vice City — Ocean Beach (Ocean View Rooftop Bar)",
@@ -51,7 +51,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 86.2, y: 55.2, name: "Ocean View Rooftop Bar", info: "Compra e bevi un Apple Martini al bancone con vista mare", cat: "misc" }]
   },
   {
-    id: "t05", num: 5, en: "Ten Pin", it: "",
+    id: "t05", num: 5, en: "Ten Pin", it: "Strike!",
     tier: "Bronzo", type: "FREE-ROAM", primaryChapter: "1", isExtra: true,
     chapterLabel: "Dal Capitolo 1 (Qualsiasi Cap.)", character: "Entrambi",
     where: "Lungomare di Ocean Beach / Centro Vice City",
@@ -61,7 +61,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 85.8, y: 52.8, name: "Ocean Beach Promenade", info: "Marciapiede affollato ideale per colpire 10 pedoni in moto in 60s", cat: "misc" }]
   },
   {
-    id: "t06", num: 6, en: "Catch Me If You Can", it: "",
+    id: "t06", num: 6, en: "Catch Me If You Can", it: "Prova a prendermi",
     tier: "Bronzo", type: "FREE-ROAM", primaryChapter: "1", isExtra: true,
     chapterLabel: "Dal Capitolo 1 (Qualsiasi Cap.)", character: "Entrambi",
     where: "VCIA (Aeroporto Vice City) — Gate E3/E4",
@@ -70,7 +70,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 56.5, y: 57.6, name: "VCIA — Terminal E3/E4", info: "Ruba l'aereo collegato al gate, decolla e vola 1 km lontano", cat: "misc" }]
   },
   {
-    id: "t07", num: 7, en: "Challenging Tank", it: "",
+    id: "t07", num: 7, en: "Challenging Tank", it: "Pelle coriacea",
     tier: "Bronzo", type: "FREE-ROAM", primaryChapter: "1", isExtra: true,
     chapterLabel: "Dal Capitolo 1 (Qualsiasi Cap.)", character: "Entrambi",
     where: "Mariana County — Mile Zero Air Station (isola SO)",
@@ -79,7 +79,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 27.6, y: 89.2, name: "Mile Zero Air Station (Rhino Tank)", info: "Zona sud della base militare: sali sul Rhino e spara ai nemici", cat: "misc" }]
   },
   {
-    id: "t08", num: 8, en: "The Truth Is Out There", it: "",
+    id: "t08", num: 8, en: "The Truth Is Out There", it: "La verità è là fuori",
     tier: "Bronzo", type: "FREE-ROAM", primaryChapter: "1", isExtra: true,
     chapterLabel: "Dal Capitolo 1 (Easter Egg — Solo, dopo le 02:00)", character: "Solo",
     where: "Kelly County — Strada a NO dello Starlet Motel",
@@ -99,7 +99,7 @@ window.GTA6_TROPHIES = [
 
   // ═══════════════ CAPITOLO 2 ═══════════════
   {
-    id: "t10", num: 10, en: "Trust", it: "",
+    id: "t10", num: 10, en: "Trust", it: "Mi fido",
     tier: "Bronzo", type: "STORIA", primaryChapter: "2", isExtra: false,
     chapterLabel: "Capitolo 2 — Missione principale", character: "Entrambi",
     where: "Kelly County — Missione 'Breakfast Run'",
@@ -108,7 +108,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 45.0, y: 37.8, name: "Breakfast Run (Kelly County)", info: "Missione principale Capitolo 2", cat: "story" }]
   },
   {
-    id: "t11", num: 11, en: "Let’s Go Bowling", it: "",
+    id: "t11", num: 11, en: "Let’s Go Bowling", it: "Giochiamo a bowling",
     tier: "Bronzo", type: "RAPINA", primaryChapter: "2", isExtra: true,
     chapterLabel: "Capitolo 2 (dopo 'Coffee Break') • Rigiocabile", character: "Entrambi",
     where: "Port Gellhorn (Kelly County) — Kingpin Bowling",
@@ -123,7 +123,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 31.8, y: 37.2, name: "Kingpin Bowling (Port Gellhorn)", info: "3 bottini chiave + codice cassaforte 0300", cat: "heist" }]
   },
   {
-    id: "t12", num: 12, en: "Hot Together", it: "",
+    id: "t12", num: 12, en: "Hot Together", it: "Coppia di fuggitivi",
     tier: "Bronzo", type: "FREE-ROAM", primaryChapter: "2", isExtra: true,
     chapterLabel: "Dal Capitolo 2 ('Coffee Break') • Auto nel Cap. 4", character: "Coppia",
     where: "Consigliato: Tunnel ferroviario a nord di Ambrosia",
@@ -132,7 +132,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 54.0, y: 33.2, name: "Tunnel Ferroviario Nord Ambrosia", info: "Nascondiglio perfetto per seminare 4 stelle con il partner", cat: "misc" }]
   },
   {
-    id: "t13", num: 13, en: "Personal Best", it: "",
+    id: "t13", num: 13, en: "Personal Best", it: "Record personale",
     tier: "Bronzo", type: "FREE-ROAM", primaryChapter: "2", isExtra: true,
     chapterLabel: "Dal Capitolo 2 ('Coffee Break') in poi", character: "Coppia",
     where: "Palestre / Fitness Club di Vice City (o casa post-storia)",
@@ -146,7 +146,7 @@ window.GTA6_TROPHIES = [
     ]
   },
   {
-    id: "t14", num: 14, en: "Fair Game", it: "",
+    id: "t14", num: 14, en: "Fair Game", it: "Bersagli leciti",
     tier: "Bronzo", type: "SECONDARIA", primaryChapter: "2", isExtra: true,
     chapterLabel: "Dal Capitolo 2 ('Coffee Break') — SOLO JASON", character: "Jason",
     where: "Lummox County — Questline di Bret Vogel ('Veteran Hunted')",
@@ -159,7 +159,7 @@ window.GTA6_TROPHIES = [
     ]
   },
   {
-    id: "t15", num: 15, en: "Gunslinger", it: "",
+    id: "t15", num: 15, en: "Gunslinger", it: "Pistolero",
     tier: "Bronzo", type: "ATTIVITÀ", primaryChapter: "2", isExtra: true,
     chapterLabel: "Dal Capitolo 2 in poi (ottimale con Focus Lv. 3–4)", character: "Entrambi",
     where: "Ambrosia — Gang Operation 'Irons Building Supply'",
@@ -169,7 +169,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 54.4, y: 36.8, name: "Irons Building Supply (Ambrosia)", info: "6 biker vicinissimi sul tetto: usa pompa + Adrenalina + Focus", cat: "gang" }]
   },
   {
-    id: "t16", num: 16, en: "The Lone Rider", it: "",
+    id: "t16", num: 16, en: "The Lone Rider", it: "Il centauro solitario",
     tier: "Bronzo", type: "SECONDARIA", primaryChapter: "2", isExtra: true,
     chapterLabel: "Avvio Cap. 2 ('Coffee Break') » Finale Cap. 3+", character: "Entrambi",
     where: "Kelly County — Thrillbilly Mudclub (Missioni di Billy)",
@@ -197,7 +197,7 @@ window.GTA6_TROPHIES = [
 
   // ═══════════════ CAPITOLO 3 ═══════════════
   {
-    id: "t18", num: 18, en: "Little Boxes", it: "",
+    id: "t18", num: 18, en: "Little Boxes", it: "Posto riservato",
     tier: "Bronzo", type: "FREE-ROAM", primaryChapter: "3", isExtra: true,
     chapterLabel: "Avvio Cap. 2 ('Daily Driver') » Tutti gli 8 dal Cap. 3", character: "Entrambi",
     where: "App Vice City Real Estate sullo smartphone ($160.000 totali)",
@@ -220,7 +220,7 @@ window.GTA6_TROPHIES = [
     ]
   },
   {
-    id: "t19", num: 19, en: "On the Spot", it: "",
+    id: "t19", num: 19, en: "On the Spot", it: "Ci metto un secondo",
     tier: "Bronzo", type: "FREE-ROAM", primaryChapter: "3", isExtra: true,
     chapterLabel: "Avvio Cap. 2 ('Moses') » Completamento Cap. 3+", character: "Entrambi",
     where: "Officina di Moses (Port Gellhorn) o Pay 'n' Spray",
@@ -233,7 +233,7 @@ window.GTA6_TROPHIES = [
     ]
   },
   {
-    id: "t20", num: 20, en: "Spin On This!", it: "",
+    id: "t20", num: 20, en: "Spin On This!", it: "Centrifugami questo!",
     tier: "Bronzo", type: "SECONDARIA", primaryChapter: "3", isExtra: true,
     chapterLabel: "Dal Capitolo 3 ('Here, Kitty Kitty') — SOLO JASON", character: "Jason",
     where: "Vice City — Laboratori sintetici (icone viola)",
@@ -244,7 +244,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 64.2, y: 52.8, name: "Laboratori Sintetici (Tyrone)", info: "Solo Jason: distruggi i Kitty Litter Labs a Vice City", cat: "side" }]
   },
   {
-    id: "t21", num: 21, en: "This Was No Boat Accident", it: "",
+    id: "t21", num: 21, en: "This Was No Boat Accident", it: "Ci serve una barca più grossa",
     tier: "Bronzo", type: "SECONDARIA", primaryChapter: "3", isExtra: true,
     chapterLabel: "Avvio Cap. 1 ('Island Dreams') » Finale nel Cap. 3", character: "Jason",
     where: "Key Lento — Negozio di Kenton (icona verde 'KR') & Relitti",
@@ -262,7 +262,7 @@ window.GTA6_TROPHIES = [
     ]
   },
   {
-    id: "t22", num: 22, en: "Sneakthief", it: "",
+    id: "t22", num: 22, en: "Sneakthief", it: "Mani di fata",
     tier: "Bronzo", type: "RAPINA", primaryChapter: "3", isExtra: true,
     chapterLabel: "Dal Capitolo 3 ('Yasmani's Jewelry Jobs')", character: "Entrambi",
     where: "Vice City — Richardson Jewelry & Diamonds",
@@ -271,7 +271,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 70.2, y: 54.0, name: "Richardson Jewelry & Diamonds", info: "Entra dal retro con Snap Gun, svuota cassaforte, distruggi video e allarme", cat: "heist" }]
   },
   {
-    id: "t23", num: 23, en: "Retail Therapy", it: "",
+    id: "t23", num: 23, en: "Retail Therapy", it: "Shopping compulsivo",
     tier: "Bronzo", type: "RAPINA", primaryChapter: "3", isExtra: true,
     chapterLabel: "Dal Cap. 2 ('Coffee Break') • Ottimale nel Cap. 3", character: "Coppia",
     where: "Nord di Vice City — Le 3 Gioiellerie vicine",
@@ -281,7 +281,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 68.5, y: 48.8, name: "3 Gioiellerie Nord Vice City", info: "Rapinale in sequenza con il partner mantenendo le stelle lampeggianti", cat: "heist" }]
   },
   {
-    id: "t24", num: 24, en: "Bad Luck, I Guess", it: "",
+    id: "t24", num: 24, en: "Bad Luck, I Guess", it: "Sfortuna, forse",
     tier: "Bronzo", type: "RAPINA", primaryChapter: "3", isExtra: true,
     chapterLabel: "Dal Capitolo 3 ('Credit Check') — SOLO LUCIA", character: "Lucia",
     where: "Vice City — Little Cuba (Payday Loans del Prologo)",
@@ -290,7 +290,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 62.6, y: 54.6, name: "Payday Loans — Little Cuba", info: "Solo Lucia, svuota le 3 casse e scappa esclusivamente A PIEDI", cat: "heist" }]
   },
   {
-    id: "t25", num: 25, en: "Capital Offense", it: "",
+    id: "t25", num: 25, en: "Capital Offense", it: "Corsia preferenziale",
     tier: "Bronzo", type: "FREE-ROAM", primaryChapter: "3", isExtra: true,
     chapterLabel: "Dal Capitolo 3 ('Clonin' Keys, Makin' Gs')", character: "Entrambi",
     where: "Sud di Vice City — Showroom automobilistico",
@@ -299,7 +299,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 68.0, y: 63.2, name: "Showroom Banshee Blu (Sud Vice City)", info: "Usa Key Cloner sulla Banshee BLU e sfonda la vetrina!", cat: "misc" }]
   },
   {
-    id: "t26", num: 26, en: "Supply & Demand", it: "",
+    id: "t26", num: 26, en: "Supply & Demand", it: "Domanda e offerta",
     tier: "Bronzo", type: "SECONDARIA", primaryChapter: "3", isExtra: true,
     chapterLabel: "Dal Capitolo 3 ('Clonin' Keys, Makin' Gs')", character: "Entrambi",
     where: "Vice City — Garage di Randy (Wish List 16 auto)",
@@ -316,7 +316,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 65.5, y: 58.0, name: "Garage di Randy (Vice City)", info: "Consegna le auto della Wish List fino a 'Delivery Day'", cat: "side" }]
   },
   {
-    id: "t27", num: 27, en: "Road to Rehabilitation", it: "",
+    id: "t27", num: 27, en: "Road to Rehabilitation", it: "Percorso di riabilitazione",
     tier: "Bronzo", type: "SECONDARIA", primaryChapter: "3", isExtra: true,
     chapterLabel: "Dal Capitolo 3 — SOLO LUCIA", character: "Lucia",
     where: "Belville (Leonard County) — Casa di Andy",
@@ -333,7 +333,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 64.0, y: 39.5, name: "Casa di Andy (Belville)", info: "Solo Lucia: 5 missioni Cellerica fino a 'Puff Puff Pass'", cat: "side" }]
   },
   {
-    id: "t28", num: 28, en: "Dime on the Dollar", it: "",
+    id: "t28", num: 28, en: "Dime on the Dollar", it: "Un centesimo dopo l’altro",
     tier: "Bronzo", type: "RAPINA", primaryChapter: "3", isExtra: true,
     chapterLabel: "Dal Capitolo 3 ('Credit Check') • Rapido nel Cap. 4", character: "Entrambi",
     where: "Ricettatore Yasmani (Vice City paga le tariffe migliori)",
@@ -343,7 +343,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 66.8, y: 55.2, name: "Ricettatore Yasmani (Vice City)", info: "Porta qui le Marked Bills per la massima resa fino a $250.000", cat: "heist" }]
   },
   {
-    id: "t29", num: 29, en: "Break the Bank", it: "",
+    id: "t29", num: 29, en: "Break the Bank", it: "Sbanca tutto",
     tier: "Bronzo", type: "STORIA", primaryChapter: "3", isExtra: false,
     chapterLabel: "Capitolo 3 — Gran Colpo finale", character: "Entrambi",
     where: "Vice City — Missione 'The Cartel Heist'",
@@ -363,7 +363,7 @@ window.GTA6_TROPHIES = [
 
   // ═══════════════ CAPITOLO 4 ═══════════════
   {
-    id: "t31", num: 31, en: "Family Matters", it: "",
+    id: "t31", num: 31, en: "Family Matters", it: "Questioni di famiglia",
     tier: "Bronzo", type: "STORIA", primaryChapter: "4", isExtra: false,
     chapterLabel: "Capitolo 4 — Missione principale", character: "Entrambi",
     where: "Vice City — Missione 'Child's Play'",
@@ -372,7 +372,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 69.5, y: 51.5, name: "Child's Play (Vice City)", info: "Missione principale Capitolo 4", cat: "story" }]
   },
   {
-    id: "t32", num: 32, en: "DWNFALL", it: "",
+    id: "t32", num: 32, en: "DWNFALL", it: "DWNFALL",
     tier: "Bronzo", type: "STORIA", primaryChapter: "4", isExtra: false,
     chapterLabel: "Capitolo 4 — Missione principale", character: "Entrambi",
     where: "Vice City — Missione 'Headliners'",
@@ -381,7 +381,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 84.8, y: 51.2, name: "Headliners (Vice Beach)", info: "Missione principale Capitolo 4", cat: "story" }]
   },
   {
-    id: "t33", num: 33, en: "Hi-Jacked", it: "",
+    id: "t33", num: 33, en: "Hi-Jacked", it: "Muscoli in volo",
     tier: "Bronzo", type: "STORIA", primaryChapter: "4", isExtra: false,
     chapterLabel: "Capitolo 4 — Colpo all'Aeroporto", character: "Entrambi",
     where: "VCIA — Missione 'VCIA Takedown'",
@@ -390,7 +390,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 56.0, y: 58.6, name: "VCIA Takedown (Aeroporto)", info: "Colpo all'aeroporto del Capitolo 4", cat: "story" }]
   },
   {
-    id: "t34", num: 34, en: "A Classic Blitz Play", it: "",
+    id: "t34", num: 34, en: "A Classic Blitz Play", it: "Un classico blitz",
     tier: "Bronzo", type: "RAPINA", primaryChapter: "4", isExtra: true,
     chapterLabel: "Cap. 4 (Auto in 'That's Where The Money Is…') • Anche Cap. 3", character: "Entrambi",
     where: "Vice City — Furgoni blindati vicino alle grandi banche",
@@ -399,7 +399,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 70.5, y: 56.8, name: "Furgoni Blindati (Downtown VC)", info: "Automatico in 'That's Where The Money Is…' o con bomba adesiva", cat: "heist" }]
   },
   {
-    id: "t35", num: 35, en: "Maximum Withdrawal", it: "",
+    id: "t35", num: 35, en: "Maximum Withdrawal", it: "Prelievo massimo",
     tier: "Argento", type: "RAPINA", primaryChapter: "4", isExtra: true,
     chapterLabel: "Fine Capitolo 4 ('That's Where The Money Is…') » Post-Game", character: "Coppia",
     where: "8 Grandi Banche di Vice City (ne servono 5 / 8 per il 100%)",
@@ -424,7 +424,7 @@ window.GTA6_TROPHIES = [
     ]
   },
   {
-    id: "t36", num: 36, en: "Top Of The World, Ma", it: "Sulla vetta del mondo, ma'",
+    id: "t36", num: 36, en: "Top Of The World, Ma", it: "Sulla vetta del mondo, ma’",
     tier: "Bronzo", type: "STORIA", primaryChapter: "4", isExtra: false,
     chapterLabel: "Fine Capitolo 4 — Ultima missione", character: "Entrambi",
     where: "Vice City — Missione 'Starting From Zero'",
@@ -435,7 +435,7 @@ window.GTA6_TROPHIES = [
 
   // ═══════════════ CAPITOLO 5 ═══════════════
   {
-    id: "t37", num: 37, en: "Snow Storm", it: "",
+    id: "t37", num: 37, en: "Snow Storm", it: "Coltre bianca",
     tier: "Bronzo", type: "STORIA", primaryChapter: "5", isExtra: false,
     chapterLabel: "Capitolo 5 — Missione principale", character: "Entrambi",
     where: "Leonida — Missione 'Operation Savage Glory'",
@@ -444,7 +444,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 73.0, y: 50.5, name: "Operation Savage Glory (Cap. 5)", info: "Sblocca trofeo + 2 garage extra gratuiti", cat: "story" }]
   },
   {
-    id: "t38", num: 38, en: "You Gotta Know When to Get Off", it: "",
+    id: "t38", num: 38, en: "You Gotta Know When to Get Off", it: "Devi sapere quando scendere",
     tier: "Oro", type: "STORIA", primaryChapter: "5", isExtra: false,
     chapterLabel: "Fine Capitolo 5 — Missione Finale", character: "Entrambi",
     where: "Leonida — Missione 'The End of the Road'",
@@ -455,7 +455,7 @@ window.GTA6_TROPHIES = [
 
   // ═══════════════ POST-GAME & EXTRA (QUALSIASI CAPITOLO) ═══════════════
   {
-    id: "t39", num: 39, en: "The Goodtime State", it: "",
+    id: "t39", num: 39, en: "The Goodtime State", it: "Lo Stato del divertimento",
     tier: "Bronzo", type: "FREE-ROAM", primaryChapter: "post", isExtra: true,
     chapterLabel: "Qualsiasi Cap. » Post-Game (in aereo)", character: "Entrambi",
     where: "Intera mappa dello Stato di Leonida",
@@ -466,7 +466,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 52.0, y: 45.0, name: "Centro Leonida (Esplorazione Totale)", info: "Sorvola tutte e 5 le contee e le isole per rimuovere la nebbia", cat: "misc" }]
   },
   {
-    id: "t40", num: 40, en: "Whip It Good", it: "",
+    id: "t40", num: 40, en: "Whip It Good", it: "Quattro(cento) ruote",
     tier: "Bronzo", type: "COLLEZIONABILI", primaryChapter: "post", isExtra: true,
     chapterLabel: "Dal Cap. 1 » Post-Game (WAiNK)", character: "Entrambi",
     where: "Strade trafficate, porti e aeroporti di tutta Leonida",
@@ -476,7 +476,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 70.0, y: 55.0, name: "Viali Trafficati Vice City", info: "Scansiona auto, moto, barche e aerei con l'app WAiNK", cat: "collectible" }]
   },
   {
-    id: "t41", num: 41, en: "Treat Yo Self", it: "",
+    id: "t41", num: 41, en: "Treat Yo Self", it: "Trattati bene",
     tier: "Bronzo", type: "FREE-ROAM", primaryChapter: "post", isExtra: true,
     chapterLabel: "Dal Cap. 1 » Post-Game", character: "Entrambi",
     where: "Tutti i negozi di Leonida (Ammu-Nation, Mod Shop, Tatuaggi…)",
@@ -486,7 +486,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 71.0, y: 53.5, name: "Distretto Shopping & Mod Shop VC", info: "Armi, tuning auto e tatuaggi accelerano i $100.000", cat: "misc" }]
   },
   {
-    id: "t42", num: 42, en: "Master of None", it: "",
+    id: "t42", num: 42, en: "Master of None", it: "Tuttofare",
     tier: "Bronzo", type: "ATTIVITÀ", primaryChapter: "post", isExtra: true,
     chapterLabel: "Dal Cap. 1 » Post-Game", character: "Entrambi",
     where: "Tutta Leonida (Filtro Mappa: Attività — manubrio blu)",
@@ -507,7 +507,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 81.5, y: 48.0, name: "Leaf Links Golf & Attività VC", info: "Usa filtro mappa blu per trovare tutte le 9 attività", cat: "activity" }]
   },
   {
-    id: "t43", num: 43, en: "Positive Mental Attitude", it: "",
+    id: "t43", num: 43, en: "Positive Mental Attitude", it: "Mentalità positiva",
     tier: "Bronzo", type: "COLLEZIONABILI", primaryChapter: "post", isExtra: true,
     chapterLabel: "Dal Cap. 2 » Post-Game (Jason + Lucia)", character: "Coppia",
     where: "10 Spot di Meditazione in Mariana, Kelly, Lummox e Leonard",
@@ -538,7 +538,7 @@ window.GTA6_TROPHIES = [
     ]
   },
   {
-    id: "t44", num: 44, en: "Pest Control", it: "",
+    id: "t44", num: 44, en: "Pest Control", it: "Disinfestazione",
     tier: "Bronzo", type: "RAPINA", primaryChapter: "post", isExtra: true,
     chapterLabel: "Dal Cap. 1 » Post-Game", character: "Entrambi",
     where: "Tutta Leonida — Icone gialle (9 Gang / 39 Operazioni totali)",
@@ -552,7 +552,7 @@ window.GTA6_TROPHIES = [
     ]
   },
   {
-    id: "t45", num: 45, en: "Strangers & Freaks", it: "",
+    id: "t45", num: 45, en: "Strangers & Freaks", it: "Sconosciuti e folli",
     tier: "Argento", type: "SECONDARIA", primaryChapter: "post", isExtra: true,
     chapterLabel: "Dal Cap. 1 » Post-Game (tutte in Free-Roam)", character: "Entrambi",
     where: "Tutta Leonida — 8 serie valide tra le 9 confermate",
@@ -579,7 +579,7 @@ window.GTA6_TROPHIES = [
     ]
   },
   {
-    id: "t46", num: 46, en: "Don’t Touch My Deck", it: "",
+    id: "t46", num: 46, en: "Don’t Touch My Deck", it: "Non toccare il mio mazzo",
     tier: "Argento", type: "COLLEZIONABILI", primaryChapter: "post", isExtra: true,
     chapterLabel: "Dal Cap. 1 » Post-Game (alcune porte Cap. 3)", character: "Entrambi",
     where: "Tutta Leonida — 18 Set (480 carte) • Vai nel tab 'Carte'!",
@@ -592,7 +592,7 @@ window.GTA6_TROPHIES = [
     ]
   },
   {
-    id: "t47", num: 47, en: "You WAiNKer!", it: "",
+    id: "t47", num: 47, en: "You WAiNKer!", it: "Scansionamelo tutto!",
     tier: "Argento", type: "COLLEZIONABILI", primaryChapter: "post", isExtra: true,
     chapterLabel: "Dal Cap. 1 » Post-Game", character: "Entrambi",
     where: "Tutta Leonida — 108 punti scansionabili (ne servono 100)",
@@ -605,7 +605,7 @@ window.GTA6_TROPHIES = [
     ]
   },
   {
-    id: "t48", num: 48, en: "Earn Cash, Not Kudos", it: "",
+    id: "t48", num: 48, en: "Earn Cash, Not Kudos", it: "Guadagna i soldi, non la gloria",
     tier: "Bronzo", type: "ATTIVITÀ", primaryChapter: "post", isExtra: true,
     chapterLabel: "Dal Cap. 2 » Post-Game", character: "Entrambi",
     where: "6 Circuiti / Serie in tutta Leonida (40 gare uniche)",
@@ -629,7 +629,7 @@ window.GTA6_TROPHIES = [
     ]
   },
   {
-    id: "t49", num: 49, en: "Top Fun", it: "",
+    id: "t49", num: 49, en: "Top Fun", it: "Top Fun",
     tier: "Bronzo", type: "ATTIVITÀ", primaryChapter: "post", isExtra: true,
     chapterLabel: "Dal Cap. 1 » Post-Game", character: "Entrambi",
     where: "14 Località da sud a nord (Hamlet » Millport, incl. Dalton Island)",
@@ -660,7 +660,7 @@ window.GTA6_TROPHIES = [
     ]
   },
   {
-    id: "t50", num: 50, en: "The Shootist", it: "",
+    id: "t50", num: 50, en: "The Shootist", it: "Cecchino",
     tier: "Argento", type: "ATTIVITÀ", primaryChapter: "post", isExtra: true,
     chapterLabel: "Dal Cap. 1 » Post-Game (aumenta Focus!)", character: "Lucia / Entrambi",
     where: "Griffin Shooting Range (NO VC) & Rodgers Ranch (NE Gellhorn)",
@@ -681,7 +681,7 @@ window.GTA6_TROPHIES = [
     ]
   },
   {
-    id: "t51", num: 51, en: "Cunning Stunts", it: "",
+    id: "t51", num: 51, en: "Cunning Stunts", it: "Stunt da capogiro",
     tier: "Argento", type: "ATTIVITÀ", primaryChapter: "post", isExtra: true,
     chapterLabel: "Dal Cap. 1 » Post-Game", character: "Entrambi",
     where: "Tutta Leonida — 397 Acrobazie totali (250 trofeo / 300 100%)",
@@ -694,7 +694,7 @@ window.GTA6_TROPHIES = [
     ]
   },
   {
-    id: "t52", num: 52, en: "One Last Thing", it: "",
+    id: "t52", num: 52, en: "One Last Thing", it: "Un’ultima cosa…",
     tier: "Bronzo", type: "ATTIVITÀ", primaryChapter: "post", isExtra: true,
     chapterLabel: "Dal Cap. 1 » Post-Game", character: "Entrambi",
     where: "Menu Progress » Challenges (80 Sfide in 8 categorie)",
@@ -704,7 +704,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 60.0, y: 52.0, name: "Progress » Challenges (80 Sfide)", info: "Completa 50 per il trofeo e 70 per il 100%", cat: "activity" }]
   },
   {
-    id: "t53", num: 53, en: "Actions Speak Louder", it: "",
+    id: "t53", num: 53, en: "Actions Speak Louder", it: "Contano i fatti",
     tier: "Bronzo", type: "FREE-ROAM", primaryChapter: "post", isExtra: true,
     chapterLabel: "Dal Cap. 1 » Post-Game", character: "Entrambi",
     where: "Ovunque a Leonida (Attiva HUD Profilo Criminale)",
@@ -714,7 +714,7 @@ window.GTA6_TROPHIES = [
     pins: [{ x: 69.5, y: 56.0, name: "Profilo Criminale (Tutta Leonida)", info: "500 azioni cumulative tra rapine e incontri", cat: "misc" }]
   },
   {
-    id: "t54", num: 54, en: "A Long Road", it: "",
+    id: "t54", num: 54, en: "A Long Road", it: "Una lunga strada",
     tier: "Oro", type: "100% / FINE", primaryChapter: "post", isExtra: false,
     chapterLabel: "Post-Game — Checklist 100%", character: "Entrambi",
     where: "Menu Progress » Stats » 100% Completion",
@@ -730,7 +730,7 @@ window.GTA6_TROPHIES = [
     where: "PlayStation 5 (1000G su Xbox Series X|S)",
     shortDesc: "Congratulazioni! Sei una leggenda della Leonida.",
     howTo: "Si sblocca automaticamente non appena hai spuntato tutti gli altri 54 trofei single-player di Grand Theft Auto VI! Nessun trofeo online e nessun DLC richiesto.",
-    pins: [{ x: 86.0, y: 54.5, name: "PLATINO — Vice Got a Price!", info: "Leggenda della Leonida (55/55 Trofei)", cat: "story" }]
+    pins: [{ x: 86.0, y: 54.5, name: "PLATINO — Il vizio ha un prezzo!", info: "Leggenda della Leonida (55/55 Trofei)", cat: "story" }]
   }
 ];
 

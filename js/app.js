@@ -109,7 +109,8 @@
     updateGlobalStats();
     renderTrophies();
     if (activeModalTrophyId === id) renderModalContent(t);
-    showToast(state.done[id] ? `✅ Completato: ${t.en}` : `↩ Rimesso da fare: ${t.en}`);
+    const displayName = t.it || t.en;
+    showToast(state.done[id] ? `✅ Completato: ${displayName}` : `↩ Rimesso da fare: ${displayName}`);
   }
 
   // Update Progress Slider / Stepper (1, 2, 3, 4, 5...)
@@ -217,7 +218,8 @@
     container.innerHTML = list.map(t => {
       const isDone = !!state.done[t.id];
       const curVal = state.prog[t.id] || 0;
-      const titleIt = t.it ? ` <small>(${escapeHtml(t.it)})</small>` : '';
+      const mainTitle = t.it || t.en;
+      const subEn = (t.en && t.en.toLowerCase() !== mainTitle.toLowerCase()) ? ` <small>(${escapeHtml(t.en)})</small>` : '';
       const extraBadge = t.isExtra ? `<span class="t-extra-tag">⭐ Extra</span>` : '';
       const doneBadge = isDone ? `<span class="t-done-pill">✓ FATTO</span>` : '';
 
@@ -253,7 +255,7 @@
                 ${extraBadge}
                 ${doneBadge}
               </div>
-              <h3 class="tc-title">${escapeHtml(t.en)}${titleIt}</h3>
+              <h3 class="tc-title">${escapeHtml(mainTitle)}${subEn}</h3>
               <p class="tc-desc">${escapeHtml(t.shortDesc)}</p>
               <div class="tc-meta-line">
                 <span>📅 ${escapeHtml(t.chapterLabel)}</span>
@@ -333,8 +335,9 @@
       <span class="t-tag">${t.type}</span>
       ${t.isExtra ? '<span class="t-extra-tag">⭐ Anche in Extra</span>' : ''}
     `;
-    document.getElementById('modalTitle').textContent = t.en;
-    document.getElementById('modalSubtitle').textContent = t.it ? `Titolo italiano: ${t.it}` : t.shortDesc;
+    const mainTitle = t.it || t.en;
+    document.getElementById('modalTitle').textContent = mainTitle;
+    document.getElementById('modalSubtitle').textContent = (t.en && t.en.toLowerCase() !== mainTitle.toLowerCase()) ? `Titolo originale: ${t.en}` : t.shortDesc;
     updateModalCheckButton(t);
 
     document.getElementById('modalMeta').innerHTML = `
