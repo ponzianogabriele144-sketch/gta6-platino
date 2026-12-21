@@ -1,12 +1,12 @@
-const CACHE_NAME = 'gta6-platino-v3';
+const CACHE_NAME = 'gta6-platino-v4';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './css/style.css?v=3',
-  './js/trophies-data.js?v=3',
-  './js/cards-data.js?v=3',
-  './js/app.js?v=3',
+  './css/style.css?v=4',
+  './js/trophies-data.js?v=4',
+  './js/cards-data.js?v=4',
+  './js/app.js?v=4',
   './assets/icon-192.png',
   './assets/icon-512.png',
   './assets/apple-touch-icon.png',
