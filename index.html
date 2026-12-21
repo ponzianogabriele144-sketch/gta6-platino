@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>GTA VI — Platino & Mappa Leonida</title>
-  <meta name="description" content="App completa per platinare Grand Theft Auto VI: tutti i 55 trofei per capitolo ed Extra, contatori modificabili, 480 carte collezionabili e mappa interattiva di Leonida." />
+  <title>GTA VI — Platino & Mappa HD Leonida</title>
+  <meta name="description" content="App completa per platinare Grand Theft Auto VI: tutti i 55 trofei in italiano per capitolo ed Extra, contatori modificabili, mappa Ultra-HD casa per casa con 6.221 punti e 2.870+ foto reali in-game." />
   <meta name="theme-color" content="#110822" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -12,7 +12,8 @@
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@10.4.0/ol.css" />
+  <link rel="stylesheet" href="css/style.css?v=7" />
 </head>
 <body>
   <!-- Sfondo Vice City Sunset animato -->
@@ -57,18 +58,16 @@
   <main class="app-main">
     <!-- ═════════ VIEW 1: TROFEI PER CAPITOLO & EXTRA ═════════ -->
     <section id="view-trophies" class="view active">
-      <!-- Barra di ricerca -->
       <div class="search-bar">
         <span class="search-ico">🔍</span>
         <input type="search" id="trophySearch" placeholder="Cerca trofeo, missione, luogo o personaggio..." autocomplete="off" />
         <button id="clearSearchBtn" class="clear-btn hidden" aria-label="Pulisci">✕</button>
       </div>
 
-      <!-- Pillole Capitoli + Extra -->
       <div class="chapter-tabs" id="chapterTabs" role="tablist">
         <button class="chap-pill active" data-chap="all">Tutti <span class="badge">55</span></button>
-        <button class="chap-pill" data-chap="1">Cap. 1 <span class="badge">9</span></button>
-        <button class="chap-pill" data-chap="2">Cap. 2 <span class="badge">8</span></button>
+        <button class="chap-pill" data-chap="1">Cap. 1 <span class="badge">22</span></button>
+        <button class="chap-pill" data-chap="2">Cap. 2 <span class="badge">10</span></button>
         <button class="chap-pill" data-chap="3">Cap. 3 <span class="badge">13</span></button>
         <button class="chap-pill" data-chap="4">Cap. 4 <span class="badge">6</span></button>
         <button class="chap-pill" data-chap="5">Cap. 5 <span class="badge">2</span></button>
@@ -76,102 +75,85 @@
         <button class="chap-pill extra-pill" data-chap="extra">⭐ Extra (Ogni Cap.) <span class="badge">41</span></button>
       </div>
 
-      <!-- Info Banner Dinamico del Capitolo -->
       <div class="chapter-banner" id="chapterBanner"></div>
-
-      <!-- Lista Trofei (TUTTI SEMPRE VISIBILI, MAI NASCOSTI) -->
       <div class="trophy-list" id="trophyList"></div>
     </section>
 
-    <!-- ═════════ VIEW 2: MAPPA INTERATTIVA UFFICIALE (GTA6MAP.IO/IT) ═════════ -->
+    <!-- ═════════ VIEW 2: MAPPA ULTRA-HD CASA PER CASA (6.221 PUNTI + 2.870 FOTO!) ═════════ -->
     <section id="view-map" class="view view-map-section">
-      <div class="ext-map-bar">
-        <div class="ext-map-title">
-          <span class="live-dot"></span>
-          <span>Mappa GTA6Map.io (IT)</span>
-        </div>
-        <div class="ext-map-actions">
-          <button class="emb-btn" id="mapFullscreenBtn" title="Schermo intero">⛶ Espandi</button>
-          <button class="emb-btn" id="mapModeToggleBtn" title="Passa alla mappa offline">📡 Offline</button>
-          <a class="emb-btn" href="https://gta6map.io/it" target="_blank" rel="noopener noreferrer" title="Apri nel browser">↗</a>
-        </div>
+      <!-- Barra Controlli Rapidi -->
+      <div class="hd-map-topbar">
+        <button class="hd-menu-btn" id="hdMenuBtn">☰ Categorie (104)</button>
+        <span class="hd-vis-count" id="hdVisibleCount">Caricamento…</span>
+        <button class="emb-btn" id="hdFullscreenBtn" title="Schermo intero">⛶ Espandi</button>
       </div>
 
-      <!-- Iframe 100% fedele a https://gta6map.io/it (con foto, zoom, filtri e spunte) -->
-      <div class="ext-map-wrap" id="extMapWrap">
-        <div class="ext-map-loader" id="extMapLoader">
+      <!-- Preset Rapidi -->
+      <div class="map-filters" id="hdPresetBar">
+        <button class="mf-pill active" data-preset="main">⭐ Principali</button>
+        <button class="mf-pill" data-preset="loot">📦 Casse &amp; Bottini</button>
+        <button class="mf-pill" data-preset="cards">🃏 Carte (18 Set)</button>
+        <button class="mf-pill" data-preset="robberies">🏦 Rapine &amp; Caveau</button>
+        <button class="mf-pill" data-preset="waink">📍 WAiNK &amp; Murali</button>
+        <button class="mf-pill" data-preset="stunts">🤸 Stunt &amp; Gare</button>
+        <button class="mf-pill" data-preset="activities">🎯 Attività &amp; Medit.</button>
+        <button class="mf-pill" data-preset="all">🌐 Tutto (6.221)</button>
+      </div>
+
+      <!-- Contenitore Mappa OpenLayers Ultra-HD -->
+      <div class="hd-map-container" id="hdMapContainer">
+        <div class="ext-map-loader" id="hdMapLoader">
           <div class="loader-ring"></div>
-          <span>Caricamento mappa interattiva GTA6Map.io…</span>
-        </div>
-        <iframe
-          id="gta6MapFrame"
-          data-src="https://gta6map.io/it"
-          title="Mappa interattiva GTA 6 — GTA6Map.io"
-          class="ext-map-iframe"
-          allow="fullscreen; clipboard-read; clipboard-write"
-          allowfullscreen
-          referrerpolicy="no-referrer-when-downgrade"
-        ></iframe>
-      </div>
-
-      <!-- Mappa Offline Integrata (fallback se senza connessione) -->
-      <div class="offline-map-wrap hidden" id="offlineMapWrap">
-        <div class="map-toolbar">
-          <div class="map-filters" id="mapFilters">
-            <button class="mf-pill active" data-layer="trophies">🏆 Trofei</button>
-            <button class="mf-pill" data-layer="cards">🃏 Carte (481)</button>
-            <button class="mf-pill" data-layer="heist">🏦 Rapine & Caveau</button>
-            <button class="mf-pill" data-layer="meditation">🧘 Meditazioni</button>
-            <button class="mf-pill" data-layer="drone">🚁 Droni (14)</button>
-            <button class="mf-pill" data-layer="all">🌐 Tutto</button>
-          </div>
-          <div class="map-cardset-row hidden" id="mapCardSetRow">
-            <label for="mapCardSetSelect">Set Carte:</label>
-            <select id="mapCardSetSelect"></select>
-          </div>
+          <span>Caricamento Mappa Ultra-HD Leonida (6.221 punti + foto)…</span>
         </div>
 
-        <div class="map-viewport" id="mapViewport">
-          <div class="map-stage" id="mapStage">
-            <img src="assets/leonida-map.jpg" alt="Mappa di Leonida — GTA VI" class="map-img" id="mainMapImg" draggable="false" />
-            <div class="map-pins-layer" id="mapPinsLayer"></div>
-          </div>
+        <div id="olMainMap" class="ol-map-canvas"></div>
 
-          <!-- Controlli Zoom -->
-          <div class="map-zoom-controls">
-            <button class="mz-btn" id="zoomInBtn" aria-label="Zoom avanti">+</button>
-            <button class="mz-btn" id="zoomOutBtn" aria-label="Zoom indietro">−</button>
-            <button class="mz-btn mz-reset" id="zoomResetBtn" aria-label="Reset mappa">⌖</button>
-          </div>
-          <div class="map-zoom-badge" id="zoomBadge">1.0×</div>
+        <!-- Badge Zoom & Controlli -->
+        <div class="map-zoom-badge" id="hdZoomBadge">Zoom 2.2×</div>
+        <div class="map-zoom-controls">
+          <button class="mz-btn" id="hdZoomIn" aria-label="Zoom avanti">+</button>
+          <button class="mz-btn" id="hdZoomOut" aria-label="Zoom indietro">−</button>
+          <button class="mz-btn mz-reset" id="hdZoomReset" aria-label="Centra Leonida">⌖</button>
+        </div>
 
-          <!-- Popup Pin Selezionato -->
-          <div class="map-popup hidden" id="mapPopup">
-            <button class="popup-close" id="mapPopupClose">✕</button>
-            <div class="popup-tag" id="mapPopupTag"></div>
-            <h3 id="mapPopupTitle"></h3>
-            <p id="mapPopupDesc"></p>
-            <div class="popup-actions" id="mapPopupActions"></div>
+        <!-- Scheda Dettaglio Punto Cliccato (con Galleria Fotografica In-Game + Spunta Trovato!) -->
+        <div class="hd-marker-sheet hidden" id="hdMarkerSheet">
+          <div class="hms-top">
+            <div class="hms-cat" id="hmsCat"></div>
+            <button class="popup-close" id="hmsCloseBtn" aria-label="Chiudi">✕</button>
+          </div>
+          <h3 id="hmsTitle"></h3>
+          <div class="hms-coords" id="hmsCoords"></div>
+
+          <!-- Galleria Fotografica Reale del Gioco -->
+          <div class="hms-gallery hidden" id="hmsGallery"></div>
+
+          <p class="hms-desc" id="hmsDesc"></p>
+
+          <div class="hms-actions">
+            <button class="popup-btn done-btn" id="hmsFoundBtn">✓ Segna come Trovato</button>
+            <button class="popup-btn" id="hmsZoomHouseBtn">🏠 Zoom Casa</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ═════════ VIEW 3: TUTTE LE 480 CARTE COLLEZIONABILI ═════════ -->
+    <!-- ═════════ VIEW 3: TUTTI I 18 SET DI CARTE COLLEZIONABILI (CON FOTO & POSIZIONE CASA!) ═════════ -->
     <section id="view-cards" class="view">
       <div class="cards-hero">
         <div>
           <h2>🃏 18 Set di Carte Collezionabili</h2>
-          <p>3 Set per <strong>Non toccare il mio mazzo</strong> • 15 Set per il <strong>100%</strong></p>
+          <p>3 Set per <strong>Non toccare il mio mazzo</strong> • 15 Set per il <strong>100%</strong> • Foto reali su ogni casa!</p>
         </div>
         <div class="cards-kpi">
           <span id="cardsSetsDone">0/18 Set</span>
-          <small id="cardsTotalDone">0/481 Carte</small>
+          <small id="cardsTotalDone">0/480 Carte</small>
         </div>
       </div>
       <div class="search-bar">
         <span class="search-ico">🔍</span>
-        <input type="search" id="cardSearch" placeholder="Cerca set, carta, città (es. Ocean Beach, Key Lento)..." autocomplete="off" />
+        <input type="search" id="cardSearch" placeholder="Cerca set, carta, quartiere o casa..." autocomplete="off" />
       </div>
       <div class="card-sets-list" id="cardSetsList"></div>
     </section>
@@ -191,10 +173,9 @@
 
       <div id="checklist100Container"></div>
 
-      <!-- Guida Installazione & Backup -->
       <div class="info-card">
         <h3>📱 Come installarla sul telefono</h3>
-        <p><strong>iPhone (Safari):</strong> apri il link GitHub Pages in Safari » tocca <strong>Condividi (↑)</strong> » <strong>Aggiungi alla schermata Home</strong>. Comparirà l'icona <strong>VI</strong> di GTA VI come un'app nativa offline!</p>
+        <p><strong>iPhone (Safari):</strong> apri il link GitHub Pages in Safari » tocca <strong>Condividi (↑)</strong> » <strong>Aggiungi alla schermata Home</strong>. Comparirà l'icona <strong>VI</strong> di GTA VI come un'app nativa!</p>
         <p><strong>Android (Chrome):</strong> apri il link » menu <strong>⋮</strong> » <strong>Installa app</strong> / <strong>Aggiungi a schermata Home</strong>.</p>
         <div class="backup-actions">
           <button class="btn-secondary" id="exportBtn">⬇ Esporta Backup JSON</button>
@@ -216,7 +197,7 @@
     </button>
     <button class="nav-btn" data-view="map">
       <span class="nav-ico">🗺️</span>
-      <span>Mappa</span>
+      <span>Mappa HD</span>
     </button>
     <button class="nav-btn" data-view="cards">
       <span class="nav-ico">🃏</span>
@@ -228,7 +209,40 @@
     </button>
   </nav>
 
-  <!-- MODAL DETTAGLIO TROFEO (DESCRIZIONE + MINIMAPPA + CONTATORE + NOTE) -->
+  <!-- DRAWER MENU CATEGORIE + RICERCA 6.221 PUNTI -->
+  <div class="hd-drawer-backdrop hidden" id="hdDrawer">
+    <div class="hd-drawer-panel">
+      <div class="hdd-header">
+        <div>
+          <h3>🗺️ Categorie Mappa HD</h3>
+          <small id="hdDrawerFoundStats">Trovati: 0 / 6221</small>
+        </div>
+        <button class="modal-close" id="hdDrawerClose" aria-label="Chiudi">✕</button>
+      </div>
+
+      <!-- Ricerca istantanea su tutti i 6.221 punti -->
+      <div class="hdd-search-wrap">
+        <input type="search" id="hdSearchInput" placeholder="🔍 Cerca casa, cassa, carta, arma, negozio..." autocomplete="off" />
+        <div class="hdd-search-results hidden" id="hdSearchResults"></div>
+      </div>
+
+      <!-- Controlli Rapidi Drawer -->
+      <div class="hdd-toolbar">
+        <button class="hdd-tool-btn" id="hdShowAllBtn">Mostra Tutto</button>
+        <button class="hdd-tool-btn" id="hdHideAllBtn">Nascondi Tutto</button>
+        <button class="hdd-tool-btn" id="hdPhotosOnlyBtn">📷 Solo Foto</button>
+        <select id="hdFoundFilter" class="hdd-select" aria-label="Filtro completati">
+          <option value="all">Tutti i punti</option>
+          <option value="unfound">Solo da trovare</option>
+          <option value="found">Solo trovati ✓</option>
+        </select>
+      </div>
+
+      <div class="hdd-body" id="hdDrawerBody"></div>
+    </div>
+  </div>
+
+  <!-- MODAL DETTAGLIO TROFEO (DESCRIZIONE + MINIMAPPA HD CASA PER CASA + FOTO + CONTATORE) -->
   <div class="modal-backdrop hidden" id="trophyModalBackdrop">
     <div class="trophy-modal" role="dialog" aria-modal="true">
       <div class="modal-drag-bar"></div>
@@ -250,33 +264,26 @@
         </div>
 
         <div class="modal-meta-grid" id="modalMeta"></div>
-
-        <!-- Sezione Contatore Modificabile 1, 2, 3, 4, 5... -->
         <div class="modal-section" id="modalProgressSection"></div>
 
-        <!-- Descrizione dettagliata su come ottenerlo -->
         <div class="modal-section">
           <h4>📖 Come ottenerlo</h4>
           <p class="howto-text" id="modalHowTo"></p>
         </div>
 
-        <!-- Sotto-obiettivi spuntabili -->
         <div class="modal-section hidden" id="modalSubtasksSection">
           <h4>✅ Checklist Sotto-obiettivi</h4>
           <div class="subtasks-list" id="modalSubtasksList"></div>
         </div>
 
-        <!-- Minimappa dedicata centrata sul punto esatto -->
+        <!-- Minimappa Ultra-HD OpenLayers (zoom fino alla singola casa + foto reale!) -->
         <div class="modal-section">
           <div class="minimap-header">
-            <h4>📍 Minimappa — Punto preciso a Leonida</h4>
-            <button class="btn-open-fullmap" id="modalOpenFullMapBtn">Apri Mappa Grande ↗</button>
+            <h4>📍 Minimappa HD — Casa &amp; Foto Reale</h4>
+            <button class="btn-open-fullmap" id="modalOpenFullMapBtn">Apri Mappa HD ↗</button>
           </div>
           <div class="minimap-box" id="minimapBox">
-            <div class="minimap-stage" id="minimapStage">
-              <img src="assets/leonida-map.jpg" alt="Minimappa Leonida" class="minimap-img" />
-              <div class="minimap-pins" id="minimapPins"></div>
-            </div>
+            <div id="olMiniMap" class="ol-minimap-canvas"></div>
             <div class="minimap-zoom-bar">
               <button type="button" id="miniZoomIn">+</button>
               <button type="button" id="miniZoomOut">−</button>
@@ -285,7 +292,6 @@
           <div class="minimap-legend" id="minimapLegend"></div>
         </div>
 
-        <!-- Note personali modificabili -->
         <div class="modal-section">
           <h4>📝 Note personali (salvate automaticamente)</h4>
           <textarea id="modalNotes" rows="2" placeholder="Es. Già fatte 14/39 operazioni gang, manca quella a Port Gellhorn..."></textarea>
@@ -294,14 +300,22 @@
     </div>
   </div>
 
-  <!-- Pulsante Esci da Schermo Intero Mappa (sempre sopra tutto) -->
+  <!-- LIGHTBOX FOTOGRAFIA FULLSCREEN 1060px HD -->
+  <div class="lightbox-backdrop hidden" id="photoLightbox">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Chiudi foto">✕</button>
+    <img src="" alt="Foto in-game HD" class="lightbox-img" id="lightboxImg" />
+    <div class="lightbox-caption" id="lightboxCaption"></div>
+  </div>
+
+  <!-- Pulsante Esci da Schermo Intero Mappa -->
   <button class="exit-fs-btn hidden" id="exitFsBtn">✕ Esci da Schermo Intero</button>
 
   <!-- Toast notifiche -->
   <div class="toast hidden" id="toast"></div>
 
-  <script src="js/trophies-data.js?v=6"></script>
-  <script src="js/cards-data.js?v=6"></script>
-  <script src="js/app.js?v=6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/ol@10.4.0/dist/ol.js"></script>
+  <script src="js/trophies-data.js?v=7"></script>
+  <script src="js/hd-map.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
 </body>
 </html>
