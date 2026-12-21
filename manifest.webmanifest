@@ -1,0 +1,26 @@
+{
+  "name": "GTA VI — Platino & Mappa Leonida",
+  "short_name": "GTA VI",
+  "description": "Tracker completo dei 55 trofei di Grand Theft Auto VI in ordine cronologico, contatori interattivi, 480 carte collezionabili e mappa interattiva di Leonida.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#110822",
+  "theme_color": "#110822",
+  "lang": "it",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

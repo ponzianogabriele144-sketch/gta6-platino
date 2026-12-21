@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>GTA VI — Platino & Mappa Leonida</title>
+  <meta name="description" content="App completa per platinare Grand Theft Auto VI: tutti i 55 trofei per capitolo ed Extra, contatori modificabili, 480 carte collezionabili e mappa interattiva di Leonida." />
+  <meta name="theme-color" content="#110822" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="GTA VI" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Sfondo Vice City Sunset animato -->
+  <div class="vice-bg" aria-hidden="true">
+    <div class="vice-orb orb-1"></div>
+    <div class="vice-orb orb-2"></div>
+    <div class="vice-orb orb-3"></div>
+    <div class="vice-grid"></div>
+  </div>
+
+  <!-- HEADER PRINCIPALE -->
+  <header class="app-header">
+    <div class="header-top">
+      <div class="brand">
+        <img src="assets/icon-192.png" alt="GTA VI" class="brand-icon" />
+        <div class="brand-text">
+          <h1>GTA <span>VI</span> PLATINO</h1>
+          <p id="headerSubtitle">Leonida Trophy Tracker • 55 Trofei</p>
+        </div>
+      </div>
+      <div class="header-stats-pill" id="globalPill">
+        <span class="pill-count" id="globalCount">0/55</span>
+        <span class="pill-pct" id="globalPct">0%</span>
+      </div>
+    </div>
+
+    <!-- Barra Progresso Globale + Medaglie -->
+    <div class="global-progress-wrap">
+      <div class="progress-track">
+        <div class="progress-fill" id="globalBar" style="width:0%"></div>
+      </div>
+      <div class="tier-counters">
+        <span class="tc tc-plat" id="cntPlat">🏆 0/1</span>
+        <span class="tc tc-gold" id="cntGold">🥇 0/2</span>
+        <span class="tc tc-silv" id="cntSilv">🥈 0/6</span>
+        <span class="tc tc-bron" id="cntBron">🥉 0/46</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTENUTO PRINCIPALE (4 VIEW) -->
+  <main class="app-main">
+    <!-- ═════════ VIEW 1: TROFEI PER CAPITOLO & EXTRA ═════════ -->
+    <section id="view-trophies" class="view active">
+      <!-- Barra di ricerca -->
+      <div class="search-bar">
+        <span class="search-ico">🔍</span>
+        <input type="search" id="trophySearch" placeholder="Cerca trofeo, missione, luogo o personaggio..." autocomplete="off" />
+        <button id="clearSearchBtn" class="clear-btn hidden" aria-label="Pulisci">✕</button>
+      </div>
+
+      <!-- Pillole Capitoli + Extra -->
+      <div class="chapter-tabs" id="chapterTabs" role="tablist">
+        <button class="chap-pill active" data-chap="all">Tutti <span class="badge">55</span></button>
+        <button class="chap-pill" data-chap="1">Cap. 1 <span class="badge">9</span></button>
+        <button class="chap-pill" data-chap="2">Cap. 2 <span class="badge">8</span></button>
+        <button class="chap-pill" data-chap="3">Cap. 3 <span class="badge">13</span></button>
+        <button class="chap-pill" data-chap="4">Cap. 4 <span class="badge">6</span></button>
+        <button class="chap-pill" data-chap="5">Cap. 5 <span class="badge">2</span></button>
+        <button class="chap-pill" data-chap="post">Post-Game <span class="badge">17</span></button>
+        <button class="chap-pill extra-pill" data-chap="extra">⭐ Extra (Ogni Cap.) <span class="badge">41</span></button>
+      </div>
+
+      <!-- Info Banner Dinamico del Capitolo -->
+      <div class="chapter-banner" id="chapterBanner"></div>
+
+      <!-- Lista Trofei (TUTTI SEMPRE VISIBILI, MAI NASCOSTI) -->
+      <div class="trophy-list" id="trophyList"></div>
+    </section>
+
+    <!-- ═════════ VIEW 2: MAPPA INTERATTIVA DI LEONIDA ═════════ -->
+    <section id="view-map" class="view">
+      <div class="map-toolbar">
+        <div class="map-filters" id="mapFilters">
+          <button class="mf-pill active" data-layer="trophies">🏆 Trofei</button>
+          <button class="mf-pill" data-layer="cards">🃏 Carte (480)</button>
+          <button class="mf-pill" data-layer="heist">🏦 Rapine & Caveau</button>
+          <button class="mf-pill" data-layer="meditation">🧘 Meditazioni</button>
+          <button class="mf-pill" data-layer="drone">🚁 Droni (14)</button>
+          <button class="mf-pill" data-layer="all">🌐 Tutto</button>
+        </div>
+        <div class="map-cardset-row hidden" id="mapCardSetRow">
+          <label for="mapCardSetSelect">Set Carte:</label>
+          <select id="mapCardSetSelect"></select>
+        </div>
+      </div>
+
+      <div class="map-viewport" id="mapViewport">
+        <div class="map-stage" id="mapStage">
+          <img src="assets/leonida-map.jpg" alt="Mappa di Leonida — GTA VI" class="map-img" id="mainMapImg" draggable="false" />
+          <div class="map-pins-layer" id="mapPinsLayer"></div>
+        </div>
+
+        <!-- Controlli Zoom -->
+        <div class="map-zoom-controls">
+          <button class="mz-btn" id="zoomInBtn" aria-label="Zoom avanti">+</button>
+          <button class="mz-btn" id="zoomOutBtn" aria-label="Zoom indietro">−</button>
+          <button class="mz-btn mz-reset" id="zoomResetBtn" aria-label="Reset mappa">⌖</button>
+        </div>
+        <div class="map-zoom-badge" id="zoomBadge">1.0×</div>
+
+        <!-- Popup Pin Selezionato -->
+        <div class="map-popup hidden" id="mapPopup">
+          <button class="popup-close" id="mapPopupClose">✕</button>
+          <div class="popup-tag" id="mapPopupTag"></div>
+          <h3 id="mapPopupTitle"></h3>
+          <p id="mapPopupDesc"></p>
+          <div class="popup-actions" id="mapPopupActions"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═════════ VIEW 3: TUTTE LE 480 CARTE COLLEZIONABILI ═════════ -->
+    <section id="view-cards" class="view">
+      <div class="cards-hero">
+        <div>
+          <h2>🃏 18 Set di Carte Collezionabili</h2>
+          <p>3 Set per <strong>Don't Touch My Deck</strong> • 15 Set per il <strong>100%</strong></p>
+        </div>
+        <div class="cards-kpi">
+          <span id="cardsSetsDone">0/18 Set</span>
+          <small id="cardsTotalDone">0/481 Carte</small>
+        </div>
+      </div>
+      <div class="search-bar">
+        <span class="search-ico">🔍</span>
+        <input type="search" id="cardSearch" placeholder="Cerca set, carta, città (es. Ocean Beach, Key Lento)..." autocomplete="off" />
+      </div>
+      <div class="card-sets-list" id="cardSetsList"></div>
+    </section>
+
+    <!-- ═════════ VIEW 4: CHECKLIST 100% & IMPOSTAZIONI ═════════ -->
+    <section id="view-100" class="view">
+      <div class="cards-hero hero-gold">
+        <div>
+          <h2>🌟 Checklist 100% — A Long Road</h2>
+          <p>Modifica ogni voce con la linea 1, 2, 3… • Equivale a ~60% del gioco totale</p>
+        </div>
+        <div class="cards-kpi">
+          <span id="chk100Pct">0%</span>
+          <small id="chk100Count">0/35 Voci</small>
+        </div>
+      </div>
+
+      <div id="checklist100Container"></div>
+
+      <!-- Guida Installazione & Backup -->
+      <div class="info-card">
+        <h3>📱 Come installarla sul telefono</h3>
+        <p><strong>iPhone (Safari):</strong> apri il link GitHub Pages in Safari » tocca <strong>Condividi (↑)</strong> » <strong>Aggiungi alla schermata Home</strong>. Comparirà l'icona <strong>VI</strong> di GTA VI come un'app nativa offline!</p>
+        <p><strong>Android (Chrome):</strong> apri il link » menu <strong>⋮</strong> » <strong>Installa app</strong> / <strong>Aggiungi a schermata Home</strong>.</p>
+        <div class="backup-actions">
+          <button class="btn-secondary" id="exportBtn">⬇ Esporta Backup JSON</button>
+          <label class="btn-secondary file-label">
+            ⬆ Ripristina Backup
+            <input type="file" id="importInput" accept="application/json" hidden />
+          </label>
+          <button class="btn-danger" id="resetAllBtn">🗑 Azzera Tutto</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <nav class="bottom-nav" role="navigation">
+    <button class="nav-btn active" data-view="trophies">
+      <span class="nav-ico">🏆</span>
+      <span>Trofei</span>
+    </button>
+    <button class="nav-btn" data-view="map">
+      <span class="nav-ico">🗺️</span>
+      <span>Mappa</span>
+    </button>
+    <button class="nav-btn" data-view="cards">
+      <span class="nav-ico">🃏</span>
+      <span>Carte</span>
+    </button>
+    <button class="nav-btn" data-view="100">
+      <span class="nav-ico">💯</span>
+      <span>100%</span>
+    </button>
+  </nav>
+
+  <!-- MODAL DETTAGLIO TROFEO (DESCRIZIONE + MINIMAPPA + CONTATORE + NOTE) -->
+  <div class="modal-backdrop hidden" id="trophyModalBackdrop">
+    <div class="trophy-modal" role="dialog" aria-modal="true">
+      <div class="modal-drag-bar"></div>
+      <div class="modal-header">
+        <div class="modal-badges" id="modalBadges"></div>
+        <button class="modal-close" id="modalCloseBtn" aria-label="Chiudi">✕</button>
+      </div>
+
+      <div class="modal-body" id="modalBody">
+        <div class="modal-title-row">
+          <div>
+            <h2 id="modalTitle"></h2>
+            <p class="modal-subtitle" id="modalSubtitle"></p>
+          </div>
+          <button class="big-check-btn" id="modalCheckBtn" aria-label="Segna completato">
+            <span class="chk-icon">✓</span>
+            <span class="chk-label" id="modalCheckLabel">Da fare</span>
+          </button>
+        </div>
+
+        <div class="modal-meta-grid" id="modalMeta"></div>
+
+        <!-- Sezione Contatore Modificabile 1, 2, 3, 4, 5... -->
+        <div class="modal-section" id="modalProgressSection"></div>
+
+        <!-- Descrizione dettagliata su come ottenerlo -->
+        <div class="modal-section">
+          <h4>📖 Come ottenerlo</h4>
+          <p class="howto-text" id="modalHowTo"></p>
+        </div>
+
+        <!-- Sotto-obiettivi spuntabili -->
+        <div class="modal-section hidden" id="modalSubtasksSection">
+          <h4>✅ Checklist Sotto-obiettivi</h4>
+          <div class="subtasks-list" id="modalSubtasksList"></div>
+        </div>
+
+        <!-- Minimappa dedicata centrata sul punto esatto -->
+        <div class="modal-section">
+          <div class="minimap-header">
+            <h4>📍 Minimappa — Punto preciso a Leonida</h4>
+            <button class="btn-open-fullmap" id="modalOpenFullMapBtn">Apri Mappa Grande ↗</button>
+          </div>
+          <div class="minimap-box" id="minimapBox">
+            <div class="minimap-stage" id="minimapStage">
+              <img src="assets/leonida-map.jpg" alt="Minimappa Leonida" class="minimap-img" />
+              <div class="minimap-pins" id="minimapPins"></div>
+            </div>
+            <div class="minimap-zoom-bar">
+              <button type="button" id="miniZoomIn">+</button>
+              <button type="button" id="miniZoomOut">−</button>
+            </div>
+          </div>
+          <div class="minimap-legend" id="minimapLegend"></div>
+        </div>
+
+        <!-- Note personali modificabili -->
+        <div class="modal-section">
+          <h4>📝 Note personali (salvate automaticamente)</h4>
+          <textarea id="modalNotes" rows="2" placeholder="Es. Già fatte 14/39 operazioni gang, manca quella a Port Gellhorn..."></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifiche -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script src="js/trophies-data.js"></script>
+  <script src="js/cards-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
